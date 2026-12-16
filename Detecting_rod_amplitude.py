@@ -19,8 +19,8 @@ while True:
         break
     
     frame_grey = cv.cvtColor(frame, cv.COLOR_BGR2GRAY) # I will change BGR2HSV to BGR2Grey since it is uni colour
-    frame_threshold = cv.inRange(frame_grey, 35, 255) # based on brightness
-#    frame_threshold [400:,:] = 0 # make everything below black
+    frame_threshold = cv.inRange(frame_grey, 35, 255) # based on brightness only
+
     contours,hierarchy = cv.findContours(frame_threshold, 0, 2) # zero choosen to detect only yhe countor
     
     frame_centers = [] # centroids from one frame sorted
@@ -86,7 +86,7 @@ plt.subplot(2,2,3)
 plt.plot(rod_indices, screenshot_1, '.', label = 100/fps)
 plt.plot(rod_indices, screenshot_2, '.', label = 105/fps)
 plt.xlabel('n rods')
-plt.ylim(0, 400)
+
 fig.supylabel('centoid y coordinate (pixel)')
 plt.legend()
 for ax in fig.axes:
