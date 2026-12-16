@@ -2,7 +2,7 @@ import cv2 as cv
 import numpy as np
 import matplotlib.pyplot as plt
 
-cap = cv.VideoCapture('WhatsApp Video 2026-11-25 at 1.26.59 PM.mp4')
+cap = cv.VideoCapture('L1WB.mov')
 
 cv.namedWindow('frame',cv.WINDOW_NORMAL)
 cv.resizeWindow('frame', 1920//2, 1080//2)
@@ -18,9 +18,9 @@ while True:
     if not ret:
         break
     
-    frame_HSV = cv.cvtColor(frame, cv.COLOR_BGR2HSV)
-    frame_threshold = cv.inRange(frame_HSV, (30,0,20), (100,255,255)) # based on color intensity and brightness
-    frame_threshold [400:,:] = 0 # make everything below black
+    frame_grey = cv.cvtColor(frame, cv.COLOR_BGR2GRAY) # I will change BGR2HSV to BGR2Grey since it is uni colour
+    frame_threshold = cv.inRange(frame_grey, 35, 255) # based on brightness
+#    frame_threshold [400:,:] = 0 # make everything below black
     contours,hierarchy = cv.findContours(frame_threshold, 0, 2) # zero choosen to detect only yhe countor
     
     frame_centers = [] # centroids from one frame sorted
@@ -29,16 +29,16 @@ while True:
         moment = cv.moments(contour)
         if moment['m00'] == 0:
             continue
-        cx = int(moment['m10']/moment['m00']) # using integer is not accurate
-        cy = int(moment['m01']/moment['m00'])
+        cx = (moment['m10']/moment['m00']) # using integer is not accurate => OpenCV lib needs integer pixel location e.g. drawing circle below
+        cy = (moment['m01']/moment['m00'])
         frame_centers.append((cx,cy))
-        cv.circle(frame, (cx, cy), 1, (0, 0, 255), -1)
+        cv.circle(frame, (int(cx), int(cy)), 1, (0, 0, 255), -1)
         #print(cx,cy)
     frame_centers.sort(key=lambda center: center[0]) # sorting each item in the
     
     for index, (cx, cy) in enumerate(frame_centers): # drawing indacting right indicies
         
-        cv.putText(frame, str(index), (cx-25, cy-25), cv.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 255), 2)
+        cv.putText(frame, str(index), (int(cx)-25, int(cy)-25), cv.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 255), 2)
 
     all_centers.append(frame_centers)                # list based on x pixel
                                                      # coordinate from left to right
@@ -58,22 +58,23 @@ time_frame = frames_teller/fps
 y_coodinates = []
 y1_coodinates = []
 for i in range(len(centroids)): # position vs time
-    y = centroids [i][31][1]     #5
+    y = centroids [i][50][1]     #5
     y_coodinates.append(y)
-    y1 = centroids [i][30][1]    #7
+    y1 = centroids [i][55][1]    #7
     y1_coodinates.append(y1)
 #print(y_coodinates)
 
 screenshot_1 = []
 screenshot_2 = []
 rod_indices = []
-for j in range(len(centroids[260])): # position vs rod number
+
+for j in range(len(centroids[0])): # position vs rod number
     y_rods_1 = centroids [100][j][1]    #260
     y_rods_2 = centroids [105][j][1]    #265
     screenshot_1.append(y_rods_1)
     screenshot_2.append(y_rods_2)
     rod_indices.append(j)
-
+    
 fig = plt.figure()
 plt.subplot(2,2,1)
 plt.plot(time_frame, y_coodinates,'.' )
@@ -83,10 +84,12 @@ plt.xlabel('time (s)')
 
 plt.subplot(2,2,3)
 plt.plot(rod_indices, screenshot_1, '.', label = 100/fps)
-plt.plot(rod_indices, screenshot_2, '.', label = 102/fps)
+plt.plot(rod_indices, screenshot_2, '.', label = 105/fps)
 plt.xlabel('n rods')
 plt.ylim(0, 400)
 fig.supylabel('centoid y coordinate (pixel)')
 plt.legend()
+for ax in fig.axes:
+    ax.invert_yaxis()
 plt.show()
 
