@@ -87,7 +87,7 @@ def calulating_velocity(filename):
     v=dx/dt
     #print(v)
     
-    # uncer
+    # uncer which i am uncert about
     u_dx = 0.001  # assumed uncertainty in the whole distance dx, m
     u_dt = 1 / fps  # assumed uncertainty in the time difference, s
 
@@ -118,7 +118,7 @@ v_lr = []
 u_v_lr = []
 
 
-for filename in os.listdir('LR'):
+for filename in os.listdir('LR'): # to loop over all files
     v, u_v = calulating_velocity('LR/' + filename) # I am working in different directory
     v_lr.append(v)
     u_v_lr.append(u_v)
