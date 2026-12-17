@@ -88,10 +88,10 @@ def calulating_velocity(filename):
     #print(v)
     
     # uncer which i am uncert about
-    u_dx = 0.001  # assumed uncertainty in the whole distance dx, m
-    u_dt = 1 / fps  # assumed uncertainty in the time difference, s
+    u_dx = 0.001  # assumed uncertainty in dx
+    u_dt = 1 / fps  # assumed uncertainty in dt 
 
-    u_v = np.sqrt((u_dx / dt)**2+(dx * u_dt / dt**2)**2)
+    u_v = np.sqrt((u_dx / dt)**2+(dx * u_dt / dt**2)**2) # calculus approach see notebook
     
     
     # fig = plt.figure()
@@ -133,13 +133,14 @@ u_v_sr = []
 for filename in os.listdir('SR'):
     v, u_v = calulating_velocity('SR/' + filename) # I am working in different directory
     # check with print bc it turns out os lib does not go with order
-    print(filename, v) # S5WB.mov 3.0000000000000107 outlier 
+#    print(filename, v) # S5WB.mov 3.0000000000000107 outlier 
     v_sr.append(v)
     u_v_sr.append(u_v)
 v_sr_avg = np.average(v_sr)
 v_sr_std = np.std(v_sr, ddof=1)
 v_sr_uncer = v_sr_std/np.sqrt(len(v_sr)) 
 
+# Another Try with uncerta
 
-
-
+u_lr = np.sqrt(np.sum(np.array(u_v_lr)**2)) / len(u_v_lr) # sqru sum indvidual ^2/ total tries
+u_sr = np.sqrt(np.sum(np.array(u_v_sr)**2)) / len(u_v_sr)
