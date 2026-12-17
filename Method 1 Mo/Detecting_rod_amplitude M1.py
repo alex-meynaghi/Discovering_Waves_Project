@@ -126,12 +126,14 @@ v_lr_avg = np.average(v_lr)
 v_lr_std = np.std(v_lr, ddof=1)
 v_lr_uncer = v_lr_std/np.sqrt(len(v_lr)) # uncer of repeated trials
 
-v_sr = []
+v_sr = []  
 u_v_sr = []
 
 
 for filename in os.listdir('SR'):
     v, u_v = calulating_velocity('SR/' + filename) # I am working in different directory
+    # check with print bc it turns out os lib does not go with order
+    print(filename, v) # S5WB.mov 3.0000000000000107 outlier 
     v_sr.append(v)
     u_v_sr.append(u_v)
 v_sr_avg = np.average(v_sr)

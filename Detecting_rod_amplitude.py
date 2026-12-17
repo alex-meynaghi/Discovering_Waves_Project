@@ -2,7 +2,7 @@ import cv2 as cv
 import numpy as np
 import matplotlib.pyplot as plt
 
-cap = cv.VideoCapture('L1WB.mov')
+cap = cv.VideoCapture('S13WB.mov')
 
 cv.namedWindow('frame',cv.WINDOW_NORMAL)
 cv.resizeWindow('frame', 1920//2, 1080//2)
